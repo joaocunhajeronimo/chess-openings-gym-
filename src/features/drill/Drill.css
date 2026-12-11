@@ -126,3 +126,58 @@
 .drill-view {
   width: min(100%, var(--board-max));
 }
+
+.drill-view--with-graph {
+  width: min(100%, 52rem);
+}
+
+.drill-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.drill-main-board {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: min(100%, var(--board-max));
+  margin-inline: auto;
+}
+
+.drill-graph-panel {
+  width: 100%;
+  max-height: 22rem;
+  overflow: auto;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+}
+
+.drill-session-mastery {
+  width: min(100%, var(--board-max));
+  margin-inline: auto;
+}
+
+@media (min-width: 720px) {
+  .drill-view--with-graph .drill-main {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .drill-view--with-graph .drill-main-board {
+    margin-inline: 0;
+    flex: 0 1 var(--board-max);
+  }
+
+  .drill-view--with-graph .drill-graph-panel {
+    flex: 1 1 16rem;
+    max-width: 22rem;
+    max-height: min(70svh, 28rem);
+    margin-top: 0;
+  }
+}

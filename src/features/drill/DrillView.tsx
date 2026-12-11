@@ -1,3 +1,8 @@
+import { useState } from 'react'
+
+import type { MasterySummary } from '../../domain'
+import { VariationGraph } from '../graph'
+import { MasteryMeters } from '../mastery'
 import { DrillBoard } from './DrillBoard'
 import { useDrillSession } from './useDrillSession'
 import type { DrillConfig, DrillReviewEvent } from './types'
@@ -6,6 +11,8 @@ type DrillViewProps = {
   config: DrillConfig
   onExit: () => void
   onReview?: (event: DrillReviewEvent) => void
+  /** Optional mastery snapshot shown after a finished session. */
+  masterySummary?: MasterySummary | null
 }
 
 function promptLabel(
@@ -25,7 +32,12 @@ function promptLabel(
   }
 }
 
-export function DrillView({ config, onExit, onReview }: DrillViewProps) {
+export function DrillView({
+  config,
+  onExit,
+  onReview,
+  masterySummary,
+}: DrillViewProps) {
   const {
     document,
     session,
@@ -38,11 +50,12 @@ export function DrillView({ config, onExit, onReview }: DrillViewProps) {
     reset,
   } = useDrillSession({ config, onReview })
 
+  const [showGraph, setShowGraph] = useState(false)
   const finished = session.status !== 'active'
   const ply = session.path.length
 
   return (
-    <section className="drill-view">
+    <section className={`drill-view${showGraph ? ' drill-view--with-graph' : ''}`}>
       <header className="drill-view-header">
         <h2>{document.variation.name}</h2>
         <p>
@@ -61,30 +74,58 @@ export function DrillView({ config, onExit, onReview }: DrillViewProps) {
         ) : null}
       </p>
 
-      <DrillBoard
-        fen={fen}
-        orientation={boardOrientation}
-        canDragColor={finished ? null : canDragColor}
-        onMove={attemptMove}
-        disabled={finished}
-      />
+      <div className="drill-main">
+        <div className="drill-main-board">
+          <DrillBoard
+            fen={fen}
+            orientation={boardOrientation}
+            canDragColor={finished ? null : canDragColor}
+            onMove={attemptMove}
+            disabled={finished}
+          />
 
-      {feedback.kind === 'failed' ? (
-        <div className="drill-feedback drill-feedback-fail" role="status">
-          <p>
-            You played <strong>{feedback.attemptedSan}</strong>. Correct was{' '}
-            <strong>{feedback.expectedSan}</strong>.
-          </p>
+          {feedback.kind === 'failed' ? (
+            <div className="drill-feedback drill-feedback-fail" role="status">
+              <p>
+                You played <strong>{feedback.attemptedSan}</strong>. Correct was{' '}
+                <strong>{feedback.expectedSan}</strong>.
+              </p>
+            </div>
+          ) : null}
+
+          {feedback.kind === 'passed' ? (
+            <div className="drill-feedback drill-feedback-pass" role="status">
+              <p>Passed — reached depth {config.targetDepthPly}.</p>
+            </div>
+          ) : null}
         </div>
-      ) : null}
 
-      {feedback.kind === 'passed' ? (
-        <div className="drill-feedback drill-feedback-pass" role="status">
-          <p>Passed — reached depth {config.targetDepthPly}.</p>
+        {showGraph ? (
+          <aside className="drill-graph-panel" aria-label="Variation graph">
+            <VariationGraph
+              variation={document.variation}
+              path={session.path}
+              title="Variation tree"
+            />
+          </aside>
+        ) : null}
+      </div>
+
+      {finished && masterySummary && masterySummary.cardCount > 0 ? (
+        <div className="drill-session-mastery">
+          <MasteryMeters summary={masterySummary} title="Mastery" />
         </div>
       ) : null}
 
       <div className="drill-view-actions">
+        <button
+          type="button"
+          className="btn"
+          aria-pressed={showGraph}
+          onClick={() => setShowGraph((v) => !v)}
+        >
+          {showGraph ? 'Hide tree' : 'Variation tree'}
+        </button>
         {finished ? (
           <>
             <button type="button" className="btn btn-primary" onClick={reset}>

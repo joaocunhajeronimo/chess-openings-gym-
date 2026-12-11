@@ -7,6 +7,10 @@ import assert from 'node:assert/strict'
 import {
   DRILL_DEFAULTS,
   START_FEN,
+  applyFail,
+  applyPass,
+  countTreeStats,
+  createMasteryCard,
   flattenNodes,
   getExpectedSanForColor,
   getNextMainlineNode,
@@ -19,6 +23,7 @@ import {
   loadCatalog,
   loadVariationById,
   sideToMoveAtPly,
+  summarizeMastery,
 } from '../src/domain/index.ts'
 
 const catalog = loadCatalog()
@@ -75,5 +80,45 @@ assert.equal(DRILL_DEFAULTS.targetDepthPly, 6)
 assert.ok(START_FEN.includes('rnbqkbnr'))
 
 assert.equal(getNodeByPath(caro.variation.root, ['nope']), null)
+
+// --- SM-2 schedule + mastery summary ---
+const now = 1_700_000_000_000
+const key = lineKeyForPath('caro-kann-classic', pathToNc3)
+let card = createMasteryCard(key, now)
+assert.equal(card.repetitions, 0)
+assert.equal(card.dueAt, now)
+
+card = applyPass(card, { now, depthReached: 5 })
+assert.equal(card.repetitions, 1)
+assert.equal(card.intervalDays, 1)
+assert.equal(card.lastResult, 'pass')
+assert.equal(card.depthReached, 5)
+assert.ok(card.dueAt > now)
+
+card = applyPass(card, { now: now + 86_400_000, depthReached: 7 })
+assert.equal(card.repetitions, 2)
+assert.equal(card.intervalDays, 6)
+assert.equal(card.depthReached, 7)
+
+const afterFail = applyFail(card, { now: now + 2 * 86_400_000 })
+assert.equal(afterFail.repetitions, 0)
+assert.equal(afterFail.intervalDays, 1)
+assert.equal(afterFail.lastResult, 'fail')
+assert.ok(afterFail.easeFactor < card.easeFactor)
+
+const stats = countTreeStats(caro.variation.root)
+assert.ok(stats.nodeCount > 5)
+assert.ok(stats.maxPly >= 7)
+assert.ok(stats.branchPoints >= 1)
+
+const summary = summarizeMastery([afterFail], {
+  maxPly: stats.maxPly,
+  wideTotal: stats.nodeCount,
+  now: afterFail.dueAt,
+})
+assert.equal(summary.deepPly, 7)
+assert.ok(summary.deep > 0)
+assert.equal(summary.wideCount, 1)
+assert.equal(summary.dueCount, 1)
 
 console.log('domain asserts OK')

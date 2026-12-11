@@ -39,3 +39,23 @@ export {
   listChildrenAfterPath,
   sideToMoveAtPly,
 } from './tree'
+
+export {
+  SM2,
+  applyFail,
+  applyPass,
+  clampEase,
+  createMasteryCard,
+  daysToMs,
+  isDue,
+  nextEaseFactor,
+  nextPassIntervalDays,
+  type ScheduleApplyOptions,
+} from './schedule'
+
+export {
+  cardsForVariation,
+  countTreeStats,
+  summarizeMastery,
+  type MasterySummary,
+} from './mastery'

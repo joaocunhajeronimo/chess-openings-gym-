@@ -1,27 +1,46 @@
 .app {
+  position: relative;
+  z-index: 1;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 2rem 1.25rem 3rem;
-  gap: 1.75rem;
+  gap: 1.5rem;
+}
+
+.app--drill {
+  padding-bottom: 2.5rem;
 }
 
 .app-header {
   text-align: center;
 }
 
-.app-header h1 {
-  margin: 0;
-  font-size: 1.75rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+.app-header--compact {
+  margin-bottom: -0.25rem;
 }
 
-.app-header p {
-  margin: 0.35rem 0 0;
+.app-brand {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.app-brand--hero {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.app-tagline {
+  margin: 0.4rem 0 0;
   color: var(--text-muted);
-  font-size: 0.95rem;
+  font-size: 1rem;
+  font-weight: 400;
 }
 
 .app-actions {
@@ -31,12 +50,33 @@
   justify-content: center;
 }
 
+.continue-link {
+  margin: -0.35rem 0 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.continue-link:hover {
+  color: var(--accent);
+}
+
 .btn {
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 4px;
   padding: 0.65rem 1.25rem;
   background: var(--surface);
   color: var(--text);
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    color 160ms ease;
 }
 
 .btn:hover {
@@ -46,7 +86,7 @@
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #1a1c1e;
+  color: #1a1810;
   font-weight: 600;
 }
 
@@ -64,9 +104,6 @@
   width: min(100%, var(--board-max));
 }
 
-.board-panel .hint {
-  margin: 0.75rem 0 0;
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 0.85rem;
+.home-mastery {
+  width: min(100%, var(--board-max));
 }
