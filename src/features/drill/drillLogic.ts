@@ -39,6 +39,7 @@ export function fenAfterPath(root: LineNode, path: string[]): string {
   return node.fenAfter ?? START_FEN
 }
 
+/** Deepest half-move (ply) reached along `path` (for mastery / tree metrics). */
 export function depthReached(root: LineNode, path: string[]): number {
   if (path.length === 0) return 0
   let node: LineNode = root
@@ -51,12 +52,43 @@ export function depthReached(root: LineNode, path: string[]): number {
   return node.ply
 }
 
+/**
+ * Max trainee moves available in a line of `maxPly` half-moves for `color`.
+ * White: plies 1,3,5… → ceil(maxPly/2). Black: 2,4,6… → floor(maxPly/2).
+ */
+export function maxUserMovesForSide(maxPly: number, color: Side): number {
+  if (maxPly <= 0) return 0
+  return color === 'white' ? Math.ceil(maxPly / 2) : Math.floor(maxPly / 2)
+}
+
+/** Count moves played by `color` along the path (opponent replies excluded). */
+export function userMovesReached(
+  root: LineNode,
+  path: string[],
+  color: Side,
+): number {
+  if (path.length === 0) return 0
+  if (path[0] !== root.id) return 0
+  let count = 0
+  let node: LineNode = root
+  if (isPlyForColor(node.ply, color)) count += 1
+  for (let i = 1; i < path.length; i++) {
+    const next = node.children.find((c) => c.id === path[i])
+    if (!next) break
+    node = next
+    if (isPlyForColor(node.ply, color)) count += 1
+  }
+  return count
+}
+
+/** True when the trainee has played at least `targetUserMoves` of their moves. */
 export function hasReachedTargetDepth(
   root: LineNode,
   path: string[],
-  targetDepthPly: number,
+  targetUserMoves: number,
+  color: Side,
 ): boolean {
-  return depthReached(root, path) >= targetDepthPly
+  return userMovesReached(root, path, color) >= targetUserMoves
 }
 
 /** Next book candidates after the current path. */
@@ -98,7 +130,14 @@ export function promptForSession(
 ): DrillPrompt {
   if (session.status === 'passed') return { kind: 'complete' }
   if (session.status === 'failed') return { kind: 'failed' }
-  if (hasReachedTargetDepth(root, session.path, session.targetDepthPly)) {
+  if (
+    hasReachedTargetDepth(
+      root,
+      session.path,
+      session.targetDepthPly,
+      session.color,
+    )
+  ) {
     return { kind: 'complete' }
   }
   if (nextBookMoves(root, session.path).length === 0) {
@@ -132,7 +171,7 @@ function appendNode(session: DrillSession, node: LineNode): DrillSession {
 
 /**
  * Apply a book node already known to be a valid continuation.
- * Marks passed when target depth is reached (or tree ends at/after target).
+ * Marks passed when trainee-move depth is reached (or tree ends early).
  */
 export function applyBookNode(
   root: LineNode,
@@ -141,15 +180,14 @@ export function applyBookNode(
 ): DrillSession {
   if (session.status !== 'active') return session
   const next = appendNode(session, node)
-  if (
-    hasReachedTargetDepth(root, next.path, session.targetDepthPly) ||
-    nextBookMoves(root, next.path).length === 0
-  ) {
-    // Only auto-pass when depth target is met; leaf before target still ends.
-    if (hasReachedTargetDepth(root, next.path, session.targetDepthPly)) {
-      return finish(next, 'passed')
-    }
-    // Tree exhausted before target — treat as passed for reachable depth.
+  const depthMet = hasReachedTargetDepth(
+    root,
+    next.path,
+    session.targetDepthPly,
+    session.color,
+  )
+  if (depthMet || nextBookMoves(root, next.path).length === 0) {
+    // Depth met on a trainee move, or tree exhausted before target.
     return finish(next, 'passed')
   }
   return next

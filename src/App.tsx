@@ -197,7 +197,7 @@ function App() {
         >
           Continue {variationLabel(lastConfig)} ·{' '}
           {lastConfig.color === 'white' ? 'White' : 'Black'} ·{' '}
-          {lastConfig.targetDepthPly} plies
+          {lastConfig.targetDepthPly} moves
         </button>
       ) : null}
 

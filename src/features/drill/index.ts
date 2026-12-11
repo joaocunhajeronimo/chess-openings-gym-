@@ -15,10 +15,12 @@ export {
   hasReachedTargetDepth,
   isOpponentTurn,
   isUserTurn,
+  maxUserMovesForSide,
   nextBookMoves,
   nextSideToMove,
   promptForSession,
   reviewLineKey,
+  userMovesReached,
 } from './drillLogic'
 export type {
   ApplyMoveResult,

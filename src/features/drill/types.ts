@@ -9,6 +9,10 @@ export type DrillConfig = {
   openingId: string
   variationId: string
   color: Side
+  /**
+   * How many moves the trainee must play (their side only).
+   * Opponent replies do not count toward this depth.
+   */
   targetDepthPly: number
   opponentMode: OpponentMode
 }

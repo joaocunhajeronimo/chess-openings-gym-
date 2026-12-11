@@ -4,6 +4,7 @@ import type { MasterySummary } from '../../domain'
 import { VariationGraph } from '../graph'
 import { MasteryMeters } from '../mastery'
 import { DrillBoard } from './DrillBoard'
+import { userMovesReached } from './drillLogic'
 import { useDrillSession } from './useDrillSession'
 import type { DrillConfig, DrillReviewEvent } from './types'
 
@@ -52,15 +53,19 @@ export function DrillView({
 
   const [showGraph, setShowGraph] = useState(false)
   const finished = session.status !== 'active'
-  const ply = session.path.length
+  const movesDone = userMovesReached(
+    document.variation.root,
+    session.path,
+    config.color,
+  )
 
   return (
     <section className={`drill-view${showGraph ? ' drill-view--with-graph' : ''}`}>
       <header className="drill-view-header">
         <h2>{document.variation.name}</h2>
         <p>
-          {config.color === 'white' ? 'White' : 'Black'} · depth{' '}
-          {config.targetDepthPly} · {config.opponentMode}
+          {config.color === 'white' ? 'White' : 'Black'} ·{' '}
+          {config.targetDepthPly} your moves · {config.opponentMode}
         </p>
       </header>
 
@@ -69,7 +74,7 @@ export function DrillView({
         {!finished ? (
           <span className="drill-progress">
             {' '}
-            · ply {ply}/{config.targetDepthPly}
+            · move {movesDone}/{config.targetDepthPly}
           </span>
         ) : null}
       </p>
@@ -95,7 +100,9 @@ export function DrillView({
 
           {feedback.kind === 'passed' ? (
             <div className="drill-feedback drill-feedback-pass" role="status">
-              <p>Passed — reached depth {config.targetDepthPly}.</p>
+              <p>
+                Passed — played {config.targetDepthPly} of your moves.
+              </p>
             </div>
           ) : null}
         </div>

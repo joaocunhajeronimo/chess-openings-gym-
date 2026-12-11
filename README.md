@@ -1,6 +1,6 @@
 # Chess Openings Gym
 
-Local-first openings trainer: drill lines by color and ply depth, track mastery with spaced repetition.
+Local-first openings trainer: drill lines by color and trainee-move depth (opponent replies do not count), track mastery with spaced repetition.
 
 ## Stack
 

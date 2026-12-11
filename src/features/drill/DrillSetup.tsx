@@ -7,6 +7,7 @@ import {
   type OpponentMode,
   type Side,
 } from '../../domain'
+import { maxUserMovesForSide } from './drillLogic'
 import type { DrillConfig } from './types'
 
 type DrillSetupProps = {
@@ -42,6 +43,13 @@ export function DrillSetup({ onStart, onCancel, initial }: DrillSetupProps) {
 
   const selectedMeta = findVariationSummary(variationId)
   const maxPly = selectedMeta?.variation.maxPly ?? 12
+  const maxUserMoves = maxUserMovesForSide(maxPly, color)
+
+  function setColorAndClamp(next: Side) {
+    setColor(next)
+    const nextMax = maxUserMovesForSide(maxPly, next)
+    setTargetDepthPly((current) => Math.min(Math.max(1, current), nextMax || 1))
+  }
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault()
@@ -49,7 +57,7 @@ export function DrillSetup({ onStart, onCancel, initial }: DrillSetupProps) {
       openingId: openingIdForVariation(variationId),
       variationId,
       color,
-      targetDepthPly: Math.min(Math.max(1, targetDepthPly), maxPly),
+      targetDepthPly: Math.min(Math.max(1, targetDepthPly), maxUserMoves || 1),
       opponentMode,
     })
   }
@@ -58,21 +66,33 @@ export function DrillSetup({ onStart, onCancel, initial }: DrillSetupProps) {
     <form className="drill-setup" onSubmit={handleSubmit}>
       <h2>Start drill</h2>
       <p className="drill-setup-lead">
-        Pick a line, your color, depth, and how opponent moves are played.
+        Pick a line, your color, how many of your moves to drill, and opponent
+        mode.
       </p>
 
       <label className="drill-field">
         <span>Opening / variation</span>
         <select
           value={variationId}
-          onChange={(e) => setVariationId(e.target.value)}
+          onChange={(e) => {
+            const nextId = e.target.value
+            setVariationId(nextId)
+            const nextMaxPly =
+              findVariationSummary(nextId)?.variation.maxPly ?? 12
+            const nextMax = maxUserMovesForSide(nextMaxPly, color)
+            setTargetDepthPly((current) =>
+              Math.min(Math.max(1, current), nextMax || 1),
+            )
+          }}
         >
           {openings.map((opening) => (
             <optgroup key={opening.id} label={opening.name}>
               {opening.variations.map((v) => (
                 <option key={v.id} value={v.id}>
                   {v.name}
-                  {v.maxPly != null ? ` (≤${v.maxPly} plies)` : ''}
+                  {v.maxPly != null
+                    ? ` (≤${maxUserMovesForSide(v.maxPly, 'white')}W / ${maxUserMovesForSide(v.maxPly, 'black')}B moves)`
+                    : ''}
                 </option>
               ))}
             </optgroup>
@@ -87,7 +107,7 @@ export function DrillSetup({ onStart, onCancel, initial }: DrillSetupProps) {
             type="radio"
             name="color"
             checked={color === 'white'}
-            onChange={() => setColor('white')}
+            onChange={() => setColorAndClamp('white')}
           />
           White
         </label>
@@ -96,18 +116,18 @@ export function DrillSetup({ onStart, onCancel, initial }: DrillSetupProps) {
             type="radio"
             name="color"
             checked={color === 'black'}
-            onChange={() => setColor('black')}
+            onChange={() => setColorAndClamp('black')}
           />
           Black
         </label>
       </fieldset>
 
       <label className="drill-field">
-        <span>Depth (plies)</span>
+        <span>Depth (your moves)</span>
         <input
           type="number"
           min={1}
-          max={maxPly}
+          max={maxUserMoves || 1}
           value={targetDepthPly}
           onChange={(e) => setTargetDepthPly(Number(e.target.value) || 1)}
         />

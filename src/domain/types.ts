@@ -12,9 +12,13 @@ export type ReviewResult = 'pass' | 'fail'
 export const START_FEN =
   'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
 
-/** MVP drill defaults (from project decisions). */
+/**
+ * MVP drill defaults (from project decisions).
+ * `targetDepthPly` is trainee moves (your side only), not total half-moves.
+ */
 export const DRILL_DEFAULTS = {
   color: 'white' as Side,
+  /** Number of moves the trainee must play (opponent replies do not count). */
   targetDepthPly: 6,
   opponentMode: 'auto' as OpponentMode,
 } as const
@@ -82,6 +86,7 @@ export type DrillSession = {
   openingId: string
   variationId: string
   color: Side
+  /** Trainee-move target (opponent replies do not count). */
   targetDepthPly: number
   opponentMode: OpponentMode
   /** Node ids played so far (from root toward leaves). */
