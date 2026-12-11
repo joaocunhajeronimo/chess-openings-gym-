@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test:domain": "tsx scripts/assert-domain.ts"
+    "test:domain": "tsx scripts/assert-domain.ts",
+    "test:drill": "tsx scripts/assert-drill.ts"
   },
   "dependencies": {
     "chess.js": "^1.4.0",
