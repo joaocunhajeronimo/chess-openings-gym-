@@ -22,3 +22,20 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Capacitor / Android local tooling (commit android/ + ios/ stubs)
+android/.gradle/
+android/**/build/
+android/local.properties
+android/**/captures/
+android/.cxx/
+*.apk
+*.aab
+*.ap_
+
+# Capacitor / iOS local tooling
+ios/App/Pods/
+ios/App/build/
+ios/DerivedData/
+ios/**/xcuserdata/
+*.xcuserstate

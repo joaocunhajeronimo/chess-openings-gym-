@@ -10,9 +10,16 @@
     "preview": "vite preview",
     "test:domain": "tsx scripts/assert-domain.ts",
     "test:drill": "tsx scripts/assert-drill.ts",
-    "test:openings": "tsx scripts/assert-openings.ts"
+    "test:openings": "tsx scripts/assert-openings.ts",
+    "cap:sync": "cap sync",
+    "cap:open:android": "cap open android",
+    "cap:open:ios": "cap open ios",
+    "build:native": "npm run build && npm run cap:sync"
   },
   "dependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/ios": "^8.7.1",
     "chess.js": "^1.4.0",
     "dexie": "^4.4.7",
     "react": "^19.3.1",
@@ -20,6 +27,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.7.1",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
