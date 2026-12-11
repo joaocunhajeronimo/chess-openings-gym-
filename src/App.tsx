@@ -215,11 +215,23 @@ function App() {
         />
       </div>
 
-      {summary && summary.cardCount > 0 ? (
-        <div className="home-mastery">
-          <MasteryMeters summary={summary} title="Your mastery" />
-        </div>
-      ) : null}
+      <div className="home-mastery">
+        <MasteryMeters
+          summary={
+            summary ?? {
+              deepPly: 0,
+              maxPly: 0,
+              deep: 0,
+              wideCount: 0,
+              wideTotal: 1,
+              wide: 0,
+              cardCount: 0,
+              dueCount: 0,
+            }
+          }
+          title="Your mastery"
+        />
+      </div>
     </div>
   )
 }
