@@ -12,14 +12,10 @@ type DrillBoardProps = {
   disabled?: boolean
 }
 
+/** react-chessboard pieceType values look like `wP` / `bK`. */
 function pieceColor(pieceType: string): Side | null {
-  const code = pieceType[0]
-  if (!code) return null
-  if (code === code.toUpperCase() && code !== code.toLowerCase()) return 'white'
-  if (code === code.toLowerCase() && code !== code.toUpperCase()) return 'black'
-  // react-chessboard uses e.g. "wP" / "bK"
-  if (code === 'w') return 'white'
-  if (code === 'b') return 'black'
+  if (pieceType.startsWith('w')) return 'white'
+  if (pieceType.startsWith('b')) return 'black'
   return null
 }
 

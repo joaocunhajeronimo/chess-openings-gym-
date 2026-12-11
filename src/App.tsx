@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Chessboard } from 'react-chessboard'
 
+import { START_FEN } from './domain'
 import {
   DrillSetup,
   DrillView,
@@ -86,7 +87,7 @@ function App() {
         <Chessboard
           options={{
             id: 'home-board',
-            position: 'start',
+            position: START_FEN,
             allowDragging: false,
             boardStyle: {
               borderRadius: '4px',
