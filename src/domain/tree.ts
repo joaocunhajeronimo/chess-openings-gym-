@@ -85,6 +85,22 @@ export function flattenNodes(root: LineNode): LineNode[] {
   return out
 }
 
+/**
+ * Absolute path of node ids from `root` to `nodeId` (inclusive).
+ * Returns `null` when the id is not in the tree.
+ */
+export function findPathToNode(
+  root: LineNode,
+  nodeId: string,
+): string[] | null {
+  if (root.id === nodeId) return [root.id]
+  for (const child of root.children) {
+    const sub = findPathToNode(child, nodeId)
+    if (sub) return [root.id, ...sub]
+  }
+  return null
+}
+
 /** Build a lineKey for SRS cards (variation + path of node ids). */
 export function lineKeyForPath(variationId: string, path: string[]): string {
   return `${variationId}:${path.join('/')}`

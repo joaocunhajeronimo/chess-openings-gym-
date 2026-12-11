@@ -1,8 +1,13 @@
+import { useEffect, useId, useRef, useState } from 'react'
+
 import type { LineNode, Variation } from '../../domain'
 import { formatMoveLabel } from './formatMove'
 import {
+  isBranchPoint,
   isCurrentNode,
+  isDeepOffPath,
   isOnPath,
+  isPathAlternative,
   pathIdSet,
   resolveCurrentNodeId,
 } from './pathHighlight'
@@ -25,6 +30,13 @@ export type VariationTreeProps = {
   className?: string
   /** Fired when a node row is activated (click / keyboard). */
   onSelectNode?: (nodeId: string) => void
+  /**
+   * When true (default) and a path is set, deep off-path subtrees stay
+   * collapsed until expanded. Sibling alternatives at branch points stay visible.
+   */
+  collapseOffPath?: boolean
+  /** Show a short hint that nodes are clickable for drill-from-node. */
+  showDrillHint?: boolean
 }
 
 type TreeNodeProps = {
@@ -32,6 +44,10 @@ type TreeNodeProps = {
   pathIds: ReadonlySet<string>
   currentNodeId: string | undefined
   onSelectNode?: (nodeId: string) => void
+  parentOnPath: boolean
+  parentChildCount: number
+  collapseOffPath: boolean
+  forceExpand: boolean
 }
 
 function TreeNode({
@@ -39,17 +55,53 @@ function TreeNode({
   pathIds,
   currentNodeId,
   onSelectNode,
+  parentOnPath,
+  parentChildCount,
+  collapseOffPath,
+  forceExpand,
 }: TreeNodeProps) {
   const onPath = isOnPath(node.id, pathIds)
   const current = isCurrentNode(node.id, currentNodeId)
-  const hasBranches = node.children.length > 1
+  const hasBranches = isBranchPoint(node.children.length)
+  const isAlt = isPathAlternative(
+    node.id,
+    parentOnPath,
+    parentChildCount,
+    pathIds,
+  )
+  const deepOff = isDeepOffPath(onPath, isAlt)
   const interactive = Boolean(onSelectNode)
+  const currentRef = useRef<HTMLDivElement | null>(null)
+  // Manual open for off-path nodes only; path / forceExpand always show children.
+  const [manualOpen, setManualOpen] = useState(false)
+  const autoOpen = forceExpand || !collapseOffPath || onPath
+
+  useEffect(() => {
+    if (!current || !currentRef.current) return
+    currentRef.current.scrollIntoView({
+      block: 'nearest',
+      inline: 'nearest',
+      behavior: 'smooth',
+    })
+  }, [current, currentNodeId])
+
+  const showChildren =
+    node.children.length > 0 && (autoOpen || manualOpen)
+
+  // Off-path (alt or deep) with children: allow expand/collapse disclosure.
+  const canToggleOffPath =
+    collapseOffPath &&
+    !onPath &&
+    node.children.length > 0 &&
+    !forceExpand
 
   const className = [
     'variation-tree__node',
     onPath ? 'is-on-path' : '',
     current ? 'is-current' : '',
     hasBranches ? 'has-branches' : '',
+    isAlt ? 'is-alt' : '',
+    deepOff ? 'is-off-path' : '',
   ]
     .filter(Boolean)
     .join(' ')
@@ -57,6 +109,7 @@ function TreeNode({
   return (
     <li className={className}>
       <div
+        ref={current ? currentRef : undefined}
         className={
           interactive
             ? 'variation-tree__row variation-tree__row--interactive'
@@ -65,6 +118,13 @@ function TreeNode({
         role={interactive ? 'button' : undefined}
         tabIndex={interactive ? 0 : undefined}
         aria-current={current ? 'true' : undefined}
+        aria-label={
+          isAlt
+            ? `${formatMoveLabel(node)}, alternative branch`
+            : hasBranches
+              ? `${formatMoveLabel(node)}, branch point with ${node.children.length} continuations`
+              : formatMoveLabel(node)
+        }
         data-node-id={node.id}
         data-ply={node.ply}
         onClick={
@@ -85,15 +145,40 @@ function TreeNode({
             : undefined
         }
       >
+        {current ? (
+          <span className="variation-tree__focus-mark" aria-hidden="true" />
+        ) : null}
         <span className="variation-tree__san">{formatMoveLabel(node)}</span>
         {hasBranches ? (
           <span className="variation-tree__branch-mark" title="Branch point">
             {node.children.length}
           </span>
         ) : null}
+        {isAlt ? (
+          <span className="variation-tree__alt-label">alt</span>
+        ) : null}
+        {canToggleOffPath ? (
+          <button
+            type="button"
+            className="variation-tree__disclose"
+            aria-expanded={showChildren}
+            onClick={(event) => {
+              event.stopPropagation()
+              setManualOpen((v) => !v)
+            }}
+          >
+            {showChildren ? 'Hide' : `+${node.children.length}`}
+          </button>
+        ) : null}
       </div>
-      {node.children.length > 0 ? (
-        <ul className="variation-tree__children">
+      {showChildren ? (
+        <ul
+          className={
+            hasBranches
+              ? 'variation-tree__children variation-tree__children--branch'
+              : 'variation-tree__children'
+          }
+        >
           {node.children.map((child) => (
             <TreeNode
               key={child.id}
@@ -101,6 +186,10 @@ function TreeNode({
               pathIds={pathIds}
               currentNodeId={currentNodeId}
               onSelectNode={onSelectNode}
+              parentOnPath={onPath}
+              parentChildCount={node.children.length}
+              collapseOffPath={collapseOffPath}
+              forceExpand={forceExpand}
             />
           ))}
         </ul>
@@ -109,9 +198,22 @@ function TreeNode({
   )
 }
 
+function pathSummary(root: LineNode, path: string[]): string {
+  if (path.length === 0) return 'No line selected'
+  const labels: string[] = []
+  let node: LineNode | undefined = root
+  if (path[0] !== root.id) return 'No line selected'
+  labels.push(formatMoveLabel(root))
+  for (let i = 1; i < path.length; i++) {
+    node = node.children.find((c) => c.id === path[i])
+    if (!node) break
+    labels.push(formatMoveLabel(node))
+  }
+  return labels.join(' · ')
+}
+
 /**
- * Readable MVP variation tree. Highlights `path` and the current node via props.
- * Graph polish (layout, drill-from-node) is deferred to a later phase.
+ * Variation tree with path focus, branch highlights, and optional drill-from-node.
  */
 export function VariationTree({
   root,
@@ -120,20 +222,86 @@ export function VariationTree({
   title,
   className,
   onSelectNode,
+  collapseOffPath = true,
+  showDrillHint = false,
 }: VariationTreeProps) {
   const pathIds = pathIdSet(path)
   const resolvedCurrent = resolveCurrentNodeId(path, currentNodeId)
   const rootClass = ['variation-tree', className].filter(Boolean).join(' ')
+  const [showAllBranches, setShowAllBranches] = useState(false)
+  const legendId = useId()
+  const hasPath = path.length > 0
+  // With no focused path, keep the full tree open (nothing to collapse toward).
+  const effectiveCollapse = collapseOffPath && hasPath
+  const forceExpand = showAllBranches || !hasPath
 
   return (
     <section className={rootClass} aria-label={title ?? 'Variation tree'}>
       {title ? <h2 className="variation-tree__title">{title}</h2> : null}
-      <ul className="variation-tree__root">
+
+      <div className="variation-tree__toolbar">
+        {hasPath ? (
+          <p className="variation-tree__line" title={pathSummary(root, path)}>
+            <span className="variation-tree__line-label">Current line</span>
+            <span className="variation-tree__line-moves">
+              {pathSummary(root, path)}
+            </span>
+          </p>
+        ) : (
+          <p className="variation-tree__line variation-tree__line--empty">
+            Full tree — no focused line yet
+          </p>
+        )}
+        <div className="variation-tree__toolbar-actions">
+          {effectiveCollapse ? (
+            <button
+              type="button"
+              className="variation-tree__tool-btn"
+              aria-pressed={showAllBranches}
+              onClick={() => setShowAllBranches((v) => !v)}
+            >
+              {showAllBranches ? 'Focus line' : 'Show all branches'}
+            </button>
+          ) : null}
+        </div>
+      </div>
+
+      <ul className="variation-tree__legend" id={legendId}>
+        <li>
+          <span className="variation-tree__swatch variation-tree__swatch--path" />
+          Path
+        </li>
+        <li>
+          <span className="variation-tree__swatch variation-tree__swatch--current" />
+          Here
+        </li>
+        <li>
+          <span className="variation-tree__swatch variation-tree__swatch--alt" />
+          Alt
+        </li>
+        <li>
+          <span className="variation-tree__swatch variation-tree__swatch--branch" />
+          Branch
+        </li>
+      </ul>
+
+      {showDrillHint && onSelectNode ? (
+        <p className="variation-tree__hint">
+          Click a move to drill from that position.
+        </p>
+      ) : null}
+
+      <ul className="variation-tree__root" aria-describedby={legendId}>
         <TreeNode
+          key={forceExpand ? 'branches-all' : `branches-focus:${path.join('/')}`}
           node={root}
           pathIds={pathIds}
           currentNodeId={resolvedCurrent}
           onSelectNode={onSelectNode}
+          parentOnPath={true}
+          parentChildCount={1}
+          collapseOffPath={effectiveCollapse}
+          forceExpand={forceExpand}
         />
       </ul>
     </section>
@@ -148,6 +316,8 @@ export type VariationGraphProps = {
   onSelectNode?: (nodeId: string) => void
   /** Override the heading; defaults to the variation name. */
   title?: string
+  collapseOffPath?: boolean
+  showDrillHint?: boolean
 }
 
 /** Convenience wrapper: variation + path props → tree. */
@@ -158,6 +328,8 @@ export function VariationGraph({
   className,
   onSelectNode,
   title,
+  collapseOffPath,
+  showDrillHint,
 }: VariationGraphProps) {
   return (
     <VariationTree
@@ -167,6 +339,8 @@ export function VariationGraph({
       title={title ?? variation.name}
       className={className}
       onSelectNode={onSelectNode}
+      collapseOffPath={collapseOffPath}
+      showDrillHint={showDrillHint}
     />
   )
 }

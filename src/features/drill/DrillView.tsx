@@ -48,6 +48,7 @@ export function DrillView({
     boardOrientation,
     canDragColor,
     attemptMove,
+    jumpToNode,
     reset,
   } = useDrillSession({ config, onReview })
 
@@ -113,6 +114,11 @@ export function DrillView({
               variation={document.variation}
               path={session.path}
               title="Variation tree"
+              showDrillHint
+              onSelectNode={(nodeId) => {
+                jumpToNode(nodeId)
+                setShowGraph(true)
+              }}
             />
           </aside>
         ) : null}

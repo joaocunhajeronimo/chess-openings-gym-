@@ -11,6 +11,7 @@ import {
   applyPass,
   countTreeStats,
   createMasteryCard,
+  findPathToNode,
   flattenNodes,
   getExpectedSanForColor,
   getNextMainlineNode,
@@ -55,6 +56,13 @@ const nc3 = getNodeByPath(caro.variation.root, pathToNc3)
 assert.ok(nc3)
 assert.equal(nc3.san, 'Nc3')
 assert.equal(listChildren(nc3).length, 2)
+
+assert.deepEqual(findPathToNode(caro.variation.root, 'ck-Nc3'), pathToNc3)
+assert.deepEqual(findPathToNode(caro.variation.root, 'ck-Nf6'), [
+  ...pathToNc3,
+  'ck-Nf6',
+])
+assert.equal(findPathToNode(caro.variation.root, 'missing-id'), null)
 
 assert.deepEqual(
   listChildrenAfterPath(caro.variation.root, []).map((n) => n.id),

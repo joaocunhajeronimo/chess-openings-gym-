@@ -1,6 +1,7 @@
-# Variation graph (MVP)
+# Variation graph
 
-Readable tree of a seeded variation. Highlights the current drill path and node via props.
+Readable tree of a seeded variation with path focus, branch highlights, and
+optional drill-from-node.
 
 ## Usage
 
@@ -14,6 +15,10 @@ const doc = loadVariationById('caro-kann-classic')
   variation={doc.variation}
   path={['ck-e4', 'ck-c6', 'ck-d4', 'ck-d5', 'ck-Nc3']}
   currentNodeId="ck-Nc3"
+  showDrillHint
+  onSelectNode={(nodeId) => {
+    /* jump drill session to this node */
+  }}
 />
 ```
 
@@ -24,6 +29,14 @@ const doc = loadVariationById('caro-kann-classic')
 | `root` / `variation` | Tree to render |
 | `path` | Node ids from root along the focused line |
 | `currentNodeId` | Active node (defaults to last id in `path`) |
-| `onSelectNode` | Optional click handler (drill-from-node later) |
+| `onSelectNode` | Click / keyboard → drill-from-node (or custom) |
+| `collapseOffPath` | Collapse deep side lines (default `true`); sibling alts stay visible |
+| `showDrillHint` | Short “click to drill” hint when `onSelectNode` is set |
 
-Polish (rich layout, branch focus) is a later plan phase.
+## Visual states
+
+- **Path** — accent rail + fill on the focused line
+- **Here** — current node marker + stronger border
+- **Alt** — dashed sibling at a branch point (not on the path)
+- **Branch** — numeric badge when a node has 2+ continuations
+- **Show all branches / Focus line** — expand or collapse off-path depth

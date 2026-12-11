@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 import {
+  findPathToNode,
   loadVariationById,
   type DrillSession,
   type LineNode,
@@ -41,6 +42,8 @@ export type UseDrillSessionResult = {
   boardOrientation: Side
   canDragColor: Side | null
   attemptMove: (from: string, to: string) => boolean
+  /** Jump the active session to a book node (drill-from-node). */
+  jumpToNode: (nodeId: string) => boolean
   reset: () => void
 }
 
@@ -143,6 +146,18 @@ export function useDrillSession({
     return true
   }
 
+  function jumpToNode(nodeId: string): boolean {
+    const path = findPathToNode(root, nodeId)
+    if (!path) return false
+    emittedRef.current = null
+    setFeedback({ kind: 'none' })
+    setSession({
+      ...createDrillSession(config),
+      path,
+    })
+    return true
+  }
+
   function reset() {
     emittedRef.current = null
     setFeedback({ kind: 'none' })
@@ -159,6 +174,7 @@ export function useDrillSession({
     boardOrientation: config.color,
     canDragColor,
     attemptMove,
+    jumpToNode,
     reset,
   }
 }
