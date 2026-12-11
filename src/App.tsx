@@ -1,13 +1,12 @@
 import { Chessboard } from 'react-chessboard'
+import { DueReviewsStub } from './features/mastery'
 import './App.css'
 
 /**
- * Tool shell only — drill loop, SRS, and seed data land in later todos.
- * Folders reserved: src/data, src/domain, src/features.
+ * Tool shell — drill loop and graph land in sibling feature PRs.
+ * Due reviews count is live from mastery SRS (Dexie).
  */
 function App() {
-  const dueReviews = 0
-
   return (
     <div className="app">
       <header className="app-header">
@@ -19,9 +18,7 @@ function App() {
         <button type="button" className="btn btn-primary" disabled>
           Start drill
         </button>
-        <button type="button" className="btn" disabled>
-          Due reviews ({dueReviews})
-        </button>
+        <DueReviewsStub disabled />
       </div>
 
       <div className="board-panel">
