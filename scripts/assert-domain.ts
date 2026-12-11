@@ -28,7 +28,7 @@ import {
 
 const catalog = loadCatalog()
 assert.equal(catalog.schemaVersion, 1)
-assert.equal(listOpenings().length, 2)
+assert.equal(listOpenings().length, 9)
 
 const caro = loadVariationById('caro-kann-classic')
 assert.equal(caro.opening.id, 'caro-kann')
@@ -39,6 +39,16 @@ assert.equal(caro.variation.root.ply, 1)
 const italian = loadVariationById('italian-game-main')
 assert.equal(italian.variation.root.id, 'it-e4')
 assert.equal(flattenNodes(italian.variation.root).length, 6)
+
+const najdorf = loadVariationById('sicilian-najdorf')
+assert.equal(najdorf.opening.id, 'sicilian')
+assert.equal(najdorf.variation.root.san, 'e4')
+
+const french = loadVariationById('french-winawer')
+assert.equal(listChildren(getNodeByPath(french.variation.root, ['fr-e4', 'fr-e6', 'fr-d4', 'fr-d5'])!).length, 2)
+
+const london = loadVariationById('london-system-main')
+assert.equal(london.variation.root.san, 'd4')
 
 const pathToNc3 = ['ck-e4', 'ck-c6', 'ck-d4', 'ck-d5', 'ck-Nc3']
 const nc3 = getNodeByPath(caro.variation.root, pathToNc3)

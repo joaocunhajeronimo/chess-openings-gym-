@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Catalog of curated opening seed files for Chess Openings Gym MVP.",
+  "description": "Catalog of curated opening seed files for Chess Openings Gym.",
   "openings": [
     {
       "id": "caro-kann",
@@ -29,6 +29,111 @@
           "maxPly": 6,
           "nodeCount": 6,
           "branchPoints": 0
+        }
+      ]
+    },
+    {
+      "id": "sicilian",
+      "name": "Sicilian Defence",
+      "eco": "B20–B99",
+      "variations": [
+        {
+          "id": "sicilian-najdorf",
+          "name": "Sicilian Najdorf",
+          "file": "sicilian-najdorf.json",
+          "maxPly": 10,
+          "nodeCount": 10,
+          "branchPoints": 0
+        }
+      ]
+    },
+    {
+      "id": "french",
+      "name": "French Defence",
+      "eco": "C00–C19",
+      "variations": [
+        {
+          "id": "french-winawer",
+          "name": "French Winawer",
+          "file": "french-winawer.json",
+          "maxPly": 8,
+          "nodeCount": 12,
+          "branchPoints": 1
+        }
+      ]
+    },
+    {
+      "id": "ruy-lopez",
+      "name": "Ruy Lopez",
+      "eco": "C60–C99",
+      "variations": [
+        {
+          "id": "ruy-lopez-main",
+          "name": "Ruy Lopez Morphy",
+          "file": "ruy-lopez-main.json",
+          "maxPly": 10,
+          "nodeCount": 13,
+          "branchPoints": 1
+        }
+      ]
+    },
+    {
+      "id": "queens-gambit",
+      "name": "Queen's Gambit",
+      "eco": "D06–D69",
+      "variations": [
+        {
+          "id": "queens-gambit-declined",
+          "name": "Queen's Gambit Declined",
+          "file": "queens-gambit-declined.json",
+          "maxPly": 10,
+          "nodeCount": 10,
+          "branchPoints": 0
+        }
+      ]
+    },
+    {
+      "id": "kings-indian",
+      "name": "King's Indian Defence",
+      "eco": "E60–E99",
+      "variations": [
+        {
+          "id": "kings-indian-classical",
+          "name": "King's Indian Classical",
+          "file": "kings-indian-classical.json",
+          "maxPly": 12,
+          "nodeCount": 12,
+          "branchPoints": 0
+        }
+      ]
+    },
+    {
+      "id": "london",
+      "name": "London System",
+      "eco": "D00–D02",
+      "variations": [
+        {
+          "id": "london-system-main",
+          "name": "London System",
+          "file": "london-system.json",
+          "maxPly": 10,
+          "nodeCount": 10,
+          "branchPoints": 0
+        }
+      ]
+    },
+    {
+      "id": "scotch",
+      "name": "Scotch Game",
+      "eco": "C45",
+      "variations": [
+        {
+          "id": "scotch-game-main",
+          "name": "Scotch Game",
+          "file": "scotch-game.json",
+          "maxPly": 10,
+          "nodeCount": 13,
+          "branchPoints": 1
         }
       ]
     }

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "licensing": "Original curated move sequence for Chess Openings Gym. Moves are public-domain facts; labels and tree structure are original. Not copied from Wikipedia/Wikibooks prose or tables.",
+  "opening": {
+    "id": "ruy-lopez",
+    "name": "Ruy Lopez",
+    "eco": "C60–C99",
+    "description": "Spanish Game: after 1.e4 e5 2.Nf3 Nc6, White pins with 3.Bb5."
+  },
+  "variation": {
+    "id": "ruy-lopez-main",
+    "openingId": "ruy-lopez",
+    "name": "Ruy Lopez Morphy",
+    "description": "Morphy Defence 3…a6 4.Ba4 Nf6 5.O-O Be7, plus Berlin 3…Nf6.",
+    "root": {
+      "id": "rl-e4",
+      "san": "e4",
+      "uci": "e2e4",
+      "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "ply": 1,
+      "children": [
+        {
+          "id": "rl-e5",
+          "san": "e5",
+          "uci": "e7e5",
+          "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "ply": 2,
+          "children": [
+            {
+              "id": "rl-Nf3",
+              "san": "Nf3",
+              "uci": "g1f3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "ply": 3,
+              "children": [
+                {
+                  "id": "rl-Nc6",
+                  "san": "Nc6",
+                  "uci": "b8c6",
+                  "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+                  "ply": 4,
+                  "children": [
+                    {
+                      "id": "rl-Bb5",
+                      "san": "Bb5",
+                      "uci": "f1b5",
+                      "fenAfter": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+                      "ply": 5,
+                      "children": [
+                        {
+                          "id": "rl-a6",
+                          "san": "a6",
+                          "uci": "a7a6",
+                          "fenAfter": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+                          "ply": 6,
+                          "children": [
+                            {
+                              "id": "rl-Ba4",
+                              "san": "Ba4",
+                              "uci": "b5a4",
+                              "fenAfter": "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 4",
+                              "ply": 7,
+                              "children": [
+                                {
+                                  "id": "rl-Nf6",
+                                  "san": "Nf6",
+                                  "uci": "g8f6",
+                                  "fenAfter": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+                                  "ply": 8,
+                                  "children": [
+                                    {
+                                      "id": "rl-O-O",
+                                      "san": "O-O",
+                                      "uci": "e1g1",
+                                      "fenAfter": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 3 5",
+                                      "ply": 9,
+                                      "children": [
+                                        {
+                                          "id": "rl-Be7",
+                                          "san": "Be7",
+                                          "uci": "f8e7",
+                                          "fenAfter": "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 4 6",
+                                          "ply": 10,
+                                          "children": []
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "rl-ber-Nf6",
+                          "san": "Nf6",
+                          "uci": "g8f6",
+                          "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+                          "ply": 6,
+                          "children": [
+                            {
+                              "id": "rl-ber-O-O",
+                              "san": "O-O",
+                              "uci": "e1g1",
+                              "fenAfter": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+                              "ply": 7,
+                              "children": [
+                                {
+                                  "id": "rl-ber-Nxe4",
+                                  "san": "Nxe4",
+                                  "uci": "f6e4",
+                                  "fenAfter": "r1bqkb1r/pppp1ppp/2n5/1B2p3/4n3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+                                  "ply": 8,
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
