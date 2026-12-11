@@ -1,0 +1,97 @@
+.variation-tree {
+  --tree-indent: 1.1rem;
+  --tree-line: color-mix(in srgb, var(--border) 80%, transparent);
+  --tree-path: color-mix(in srgb, var(--accent) 35%, var(--surface));
+  --tree-current: var(--accent);
+
+  width: 100%;
+  max-width: 36rem;
+  text-align: left;
+}
+
+.variation-tree__title {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.variation-tree__root,
+.variation-tree__children {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.variation-tree__children {
+  margin-left: var(--tree-indent);
+  padding-left: 0.65rem;
+  border-left: 1px solid var(--tree-line);
+}
+
+.variation-tree__node {
+  margin: 0.15rem 0;
+}
+
+.variation-tree__row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
+  padding: 0.2rem 0.45rem;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.variation-tree__row--interactive {
+  cursor: pointer;
+}
+
+.variation-tree__row--interactive:hover {
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+.variation-tree__row--interactive:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.variation-tree__san {
+  font-family: ui-monospace, 'Cascadia Code', 'Segoe UI Mono', monospace;
+  font-size: 0.92rem;
+}
+
+.variation-tree__branch-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.15rem;
+  height: 1.15rem;
+  padding: 0 0.25rem;
+  border-radius: 3px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.variation-tree__node.is-on-path > .variation-tree__row {
+  background: var(--tree-path);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.variation-tree__node.is-current > .variation-tree__row {
+  background: color-mix(in srgb, var(--tree-current) 28%, var(--surface));
+  border-color: var(--tree-current);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.variation-tree__node.is-current > .variation-tree__row .variation-tree__san {
+  color: var(--text);
+}
