@@ -58,7 +58,18 @@ assert.deepEqual(afterC6.path, ['ck-e4', 'ck-c6'])
 assert.equal(userMovesReached(root, afterC6.path, 'white'), 1)
 assert.equal(afterC6.status, 'active')
 
-// Wrong move fails
+// Illegal chess moves must not throw (chess.js v1 throws) or fail the session
+const sameSquare = applyBoardMove(root, afterC6, 'e2', 'e2')
+assert.equal(sameSquare.ok, false)
+assert.equal(sameSquare.reason, 'illegal')
+assert.equal(sameSquare.session.status, 'active')
+
+const illegal = applyBoardMove(root, afterC6, 'e2', 'a3')
+assert.equal(illegal.ok, false)
+assert.equal(illegal.reason, 'illegal')
+assert.equal(illegal.session.status, 'active')
+
+// Wrong book move (legal chess) fails the session
 const wrong = applyBoardMove(root, afterC6, 'a2', 'a3')
 assert.equal(wrong.ok, false)
 if (wrong.ok) throw new Error('expected fail')
