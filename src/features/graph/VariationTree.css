@@ -223,10 +223,56 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--tree-current) 26%, transparent);
 }
 
+.variation-tree__pair {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-family: ui-monospace, 'Cascadia Code', 'Segoe UI Mono', monospace;
+  font-size: 0.88rem;
+  letter-spacing: 0.01em;
+}
+
+.variation-tree__move-num {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .variation-tree__san {
   font-family: ui-monospace, 'Cascadia Code', 'Segoe UI Mono', monospace;
   font-size: 0.88rem;
   letter-spacing: 0.01em;
+}
+
+.variation-tree__san--hit {
+  margin: 0;
+  padding: 0.05rem 0.12rem;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.variation-tree__san--hit:disabled {
+  cursor: inherit;
+}
+
+.variation-tree__san--hit:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.variation-tree__san--hit.is-current-san {
+  background: color-mix(in srgb, var(--accent) 32%, transparent);
+  font-weight: 700;
+}
+
+.variation-tree__san--hit.is-on-path-san {
+  font-weight: 600;
+}
+
+.variation-tree__row--pair {
+  gap: 0.45rem;
 }
 
 .variation-tree__branch-mark {

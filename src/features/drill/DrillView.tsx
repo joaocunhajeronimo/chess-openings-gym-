@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
-import type { MasterySummary } from '../../domain'
+import type { MasterySummary, Side } from '../../domain'
 import { VariationGraph } from '../graph'
 import { MasteryMeters } from '../mastery'
 import { DrillBoard } from './DrillBoard'
@@ -10,10 +10,16 @@ import type { DrillConfig, DrillReviewEvent } from './types'
 
 type DrillViewProps = {
   config: DrillConfig
+  /** Board orientation (may differ from playing color after flip). */
+  orientation: Side
   onExit: () => void
   onReview?: (event: DrillReviewEvent) => void
   /** Optional mastery snapshot shown after a finished session. */
   masterySummary?: MasterySummary | null
+  /** Report whether the drill session is still active (locks setup). */
+  onActiveChange?: (active: boolean) => void
+  /** When true, hide the variation tree toggle chrome (parent shows it). */
+  defaultShowGraph?: boolean
 }
 
 function promptLabel(
@@ -35,9 +41,12 @@ function promptLabel(
 
 export function DrillView({
   config,
+  orientation,
   onExit,
   onReview,
   masterySummary,
+  onActiveChange,
+  defaultShowGraph = true,
 }: DrillViewProps) {
   const {
     document,
@@ -45,20 +54,23 @@ export function DrillView({
     fen,
     prompt,
     feedback,
-    boardOrientation,
     canDragColor,
     attemptMove,
     jumpToNode,
     reset,
   } = useDrillSession({ config, onReview })
 
-  const [showGraph, setShowGraph] = useState(false)
+  const [showGraph, setShowGraph] = useState(defaultShowGraph)
   const finished = session.status !== 'active'
   const movesDone = userMovesReached(
     document.variation.root,
     session.path,
     config.color,
   )
+
+  useEffect(() => {
+    onActiveChange?.(session.status === 'active')
+  }, [session.status, onActiveChange])
 
   return (
     <section className={`drill-view${showGraph ? ' drill-view--with-graph' : ''}`}>
@@ -70,7 +82,7 @@ export function DrillView({
             : `${document.opening.name}, ${document.variation.name}`}
         </h2>
         <p>
-          {config.color === 'white' ? 'White' : 'Black'} ·{' '}
+          Drill · {config.color === 'white' ? 'White' : 'Black'} ·{' '}
           {config.targetDepthPly} your moves · {config.opponentMode}
         </p>
       </header>
@@ -89,7 +101,7 @@ export function DrillView({
         <div className="drill-main-board">
           <DrillBoard
             fen={fen}
-            orientation={boardOrientation}
+            orientation={orientation}
             canDragColor={finished ? null : canDragColor}
             onMove={attemptMove}
             disabled={finished}
@@ -150,7 +162,7 @@ export function DrillView({
               Retry
             </button>
             <button type="button" className="btn" onClick={onExit}>
-              Change setup
+              End session
             </button>
           </>
         ) : (

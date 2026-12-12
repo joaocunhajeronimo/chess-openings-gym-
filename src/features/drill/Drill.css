@@ -11,11 +11,64 @@
   gap: 1.35rem;
 }
 
+.drill-setup--collapsed {
+  gap: 0.65rem;
+}
+
 .drill-setup-header {
   text-align: center;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+}
+
+.drill-setup-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.drill-setup-collapse {
+  padding: 0.28rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 550;
+}
+
+.drill-setup-collapse:hover {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+}
+
+.drill-setup-collapsed-summary {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.drill-setup-lock-banner {
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border: 1px dashed color-mix(in srgb, var(--accent) 50%, var(--border));
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.drill-setup-collapsed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  justify-content: center;
 }
 
 .drill-view-header h2 {
@@ -124,8 +177,7 @@
   font-size: 0.9rem;
 }
 
-.drill-field select,
-.drill-field input[type='number'] {
+.drill-field select {
   font: inherit;
   color: var(--text);
   background: var(--surface);
@@ -137,33 +189,130 @@
     background 140ms ease;
 }
 
-.drill-field select:hover,
-.drill-field input[type='number']:hover {
+.drill-field select:hover:not(:disabled) {
   border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
 }
 
-.drill-field select:focus-visible,
-.drill-field input[type='number']:focus-visible {
+.drill-field select:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
 
-.drill-depth-row {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
+.drill-field select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
-.drill-field--depth input[type='number'] {
-  width: 4.5rem;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
+.drill-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.drill-stepper__btn {
+  width: 2.35rem;
+  height: 2.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.15rem;
   font-weight: 600;
+  line-height: 1;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease,
+    color 140ms ease;
+}
+
+.drill-stepper__btn:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+
+.drill-stepper__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.drill-stepper__value {
+  width: 3.25rem;
+  height: 2.35rem;
+  margin: 0;
+  padding: 0 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  text-align: center;
+  /* Kill native spinner chrome if a UA still paints it. */
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.drill-stepper__value::-webkit-outer-spin-button,
+.drill-stepper__value::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.drill-stepper__value:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.drill-stepper__value:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .drill-depth-unit {
   color: var(--text-muted);
   font-size: 0.88rem;
+  margin-left: 0.15rem;
+}
+
+.drill-flip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.drill-flip-btn {
+  min-width: 7.5rem;
+}
+
+.drill-flip-status {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.drill-segment.is-locked {
+  opacity: 0.72;
+}
+
+.drill-segment.is-locked .drill-segment__option {
+  cursor: not-allowed;
+}
+
+/* Let wrapper receive clicks while children are disabled. */
+.drill-lock-target.is-locked {
+  cursor: not-allowed;
+}
+
+.drill-lock-target.is-locked > *,
+.drill-lock-target.is-locked select,
+.drill-lock-target.is-locked button,
+.drill-lock-target.is-locked input {
+  pointer-events: none;
 }
 
 .drill-segment {

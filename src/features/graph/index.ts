@@ -1,4 +1,10 @@
-export { formatMoveLabel } from './formatMove'
+export {
+  formatMoveLabel,
+  formatMovePair,
+  formatPathAsPairs,
+  isWhitePly,
+  moveNumberForPly,
+} from './formatMove'
 export {
   isBranchPoint,
   isCurrentNode,

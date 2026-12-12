@@ -1,12 +1,19 @@
+import { useEffect } from 'react'
+
+import type { Side } from '../../domain'
 import { DrillBoard } from '../drill/DrillBoard'
 import { useWatchPlayback } from './useWatchPlayback'
 import type { WatchConfig } from './watchLogic'
 
 type WatchViewProps = {
   config: WatchConfig
+  /** Board orientation (may differ from playing color after flip). */
+  orientation: Side
   onExit: () => void
   /** Jump into a drill with the same line settings. */
   onDrill?: () => void
+  /** True while playback is mid-session (playing or paused with progress). */
+  onActiveChange?: (active: boolean) => void
 }
 
 function statusLabel(
@@ -25,7 +32,13 @@ function statusLabel(
   }
 }
 
-export function WatchView({ config, onExit, onDrill }: WatchViewProps) {
+export function WatchView({
+  config,
+  orientation,
+  onExit,
+  onDrill,
+  onActiveChange,
+}: WatchViewProps) {
   const {
     document,
     fen,
@@ -49,13 +62,19 @@ export function WatchView({ config, onExit, onDrill }: WatchViewProps) {
   const canPause = status === 'playing'
   const canPlay = status === 'idle' || status === 'paused'
   const canReplay = status === 'finished' || status === 'paused'
+  const sessionInProgress =
+    status === 'playing' || (status === 'paused' && userMovesDone > 0)
+
+  useEffect(() => {
+    onActiveChange?.(sessionInProgress)
+  }, [sessionInProgress, onActiveChange])
 
   return (
     <section className="watch-view">
       <header className="watch-view-header">
         <h2>{title}</h2>
         <p>
-          Watch · {config.color === 'white' ? 'White' : 'Black'} orientation ·{' '}
+          Watch · {config.color === 'white' ? 'White' : 'Black'} side ·{' '}
           {config.targetDepthPly} your moves
         </p>
       </header>
@@ -73,7 +92,7 @@ export function WatchView({ config, onExit, onDrill }: WatchViewProps) {
       <div className="watch-board-wrap">
         <DrillBoard
           fen={fen}
-          orientation={config.color}
+          orientation={orientation}
           canDragColor={null}
           onMove={() => false}
           disabled
@@ -110,7 +129,7 @@ export function WatchView({ config, onExit, onDrill }: WatchViewProps) {
           </button>
         ) : null}
         <button type="button" className="btn" onClick={onExit}>
-          Back
+          End watch
         </button>
       </div>
     </section>
