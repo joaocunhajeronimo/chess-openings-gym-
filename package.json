@@ -9,7 +9,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test:domain": "tsx scripts/assert-domain.ts",
-    "test:drill": "tsx scripts/assert-drill.ts"
+    "test:drill": "tsx scripts/assert-drill.ts",
+    "test:openings": "tsx scripts/assert-openings.ts"
   },
   "dependencies": {
     "chess.js": "^1.4.0",

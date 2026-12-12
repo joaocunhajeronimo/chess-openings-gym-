@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "licensing": "Original curated move sequence for Chess Openings Gym. Moves are public-domain facts; labels and tree structure are original. Not copied from Wikipedia/Wikibooks prose or tables.",
+  "opening": {
+    "id": "french",
+    "name": "French Defence",
+    "eco": "C00–C19",
+    "description": "Solid 1…e6 aiming for …d5; often leads to closed centers and queenside play for Black."
+  },
+  "variation": {
+    "id": "french-winawer",
+    "openingId": "french",
+    "name": "French Winawer",
+    "description": "Classical 3.Nc3 met by 3…Bb4 (Winawer); short Advance branch 3.e5.",
+    "root": {
+      "id": "fr-e4",
+      "san": "e4",
+      "uci": "e2e4",
+      "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "ply": 1,
+      "children": [
+        {
+          "id": "fr-e6",
+          "san": "e6",
+          "uci": "e7e6",
+          "fenAfter": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "ply": 2,
+          "children": [
+            {
+              "id": "fr-d4",
+              "san": "d4",
+              "uci": "d2d4",
+              "fenAfter": "rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+              "ply": 3,
+              "children": [
+                {
+                  "id": "fr-d5",
+                  "san": "d5",
+                  "uci": "d7d5",
+                  "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+                  "ply": 4,
+                  "children": [
+                    {
+                      "id": "fr-Nc3",
+                      "san": "Nc3",
+                      "uci": "b1c3",
+                      "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 1 3",
+                      "ply": 5,
+                      "children": [
+                        {
+                          "id": "fr-Bb4",
+                          "san": "Bb4",
+                          "uci": "f8b4",
+                          "fenAfter": "rnbqk1nr/ppp2ppp/4p3/3p4/1b1PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 4",
+                          "ply": 6,
+                          "children": [
+                            {
+                              "id": "fr-e5",
+                              "san": "e5",
+                              "uci": "e4e5",
+                              "fenAfter": "rnbqk1nr/ppp2ppp/4p3/3pP3/1b1P4/2N5/PPP2PPP/R1BQKBNR b KQkq - 0 4",
+                              "ply": 7,
+                              "children": [
+                                {
+                                  "id": "fr-c5",
+                                  "san": "c5",
+                                  "uci": "c7c5",
+                                  "fenAfter": "rnbqk1nr/pp3ppp/4p3/2ppP3/1b1P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 5",
+                                  "ply": 8,
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "fr-adv-e5",
+                      "san": "e5",
+                      "uci": "e4e5",
+                      "fenAfter": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+                      "ply": 5,
+                      "children": [
+                        {
+                          "id": "fr-adv-c5",
+                          "san": "c5",
+                          "uci": "c7c5",
+                          "fenAfter": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+                          "ply": 6,
+                          "children": [
+                            {
+                              "id": "fr-adv-c3",
+                              "san": "c3",
+                              "uci": "c2c3",
+                              "fenAfter": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
+                              "ply": 7,
+                              "children": [
+                                {
+                                  "id": "fr-adv-Nc6",
+                                  "san": "Nc6",
+                                  "uci": "b8c6",
+                                  "fenAfter": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR w KQkq - 1 5",
+                                  "ply": 8,
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
