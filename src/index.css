@@ -1,0 +1,61 @@
+:root {
+  --bg: #121614;
+  --bg-mid: #1a221c;
+  --surface: #1e2620;
+  --surface-raised: #252e27;
+  --text: #e8ece6;
+  --text-muted: #8d988e;
+  --accent: #c4a35a;
+  --accent-hover: #d4b56e;
+  --border: #334038;
+  --board-max: min(420px, 92vw);
+  --font-display: 'Cormorant Garamond', 'Palatino Linotype', Palatino, serif;
+  --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
+
+  font-family: var(--font-body);
+  line-height: 1.45;
+  color: var(--text);
+  background-color: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(
+      ellipse 90% 70% at 50% -10%,
+      rgba(70, 92, 68, 0.35),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 100% 100%,
+      rgba(56, 48, 28, 0.28),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse 50% 40% at 0% 80%,
+      rgba(40, 58, 48, 0.22),
+      transparent 45%
+    ),
+    linear-gradient(180deg, var(--bg-mid) 0%, var(--bg) 45%, #0e120f 100%);
+  background-attachment: fixed;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "licensing": "Original curated move sequence for Chess Openings Gym. Moves are public-domain facts; labels and tree structure are original. Not copied from Wikipedia/Wikibooks prose or tables.",
+  "opening": {
+    "id": "italian-game",
+    "name": "Italian Game",
+    "eco": "C50–C59",
+    "description": "Open game after 1.e4 e5 2.Nf3 Nc6 3.Bc4, developing the bishop to the a2–g8 diagonal."
+  },
+  "variation": {
+    "id": "italian-game-main",
+    "openingId": "italian-game",
+    "name": "Italian Game",
+    "description": "Short seed line through 3.Bc4 and one extra ply 3…Bc5 (Giuoco Piano).",
+    "root": {
+      "id": "it-e4",
+      "san": "e4",
+      "uci": "e2e4",
+      "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "ply": 1,
+      "children": [
+        {
+          "id": "it-e5",
+          "san": "e5",
+          "uci": "e7e5",
+          "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "ply": 2,
+          "children": [
+            {
+              "id": "it-Nf3",
+              "san": "Nf3",
+              "uci": "g1f3",
+              "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+              "ply": 3,
+              "children": [
+                {
+                  "id": "it-Nc6",
+                  "san": "Nc6",
+                  "uci": "b8c6",
+                  "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+                  "ply": 4,
+                  "children": [
+                    {
+                      "id": "it-Bc4",
+                      "san": "Bc4",
+                      "uci": "f1c4",
+                      "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+                      "ply": 5,
+                      "children": [
+                        {
+                          "id": "it-Bc5",
+                          "san": "Bc5",
+                          "uci": "f8c5",
+                          "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+                          "ply": 6,
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+.mastery-meters {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 1rem;
+  text-align: left;
+}
+
+.mastery-meters-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.mastery-meter {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.mastery-meter-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.875rem;
+  opacity: 0.9;
+}
+
+.mastery-meter-track {
+  height: 0.5rem;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  overflow: hidden;
+}
+
+.mastery-meter-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 180ms ease;
+}
+
+.mastery-meter-fill-deep {
+  background: #3d7a5c;
+}
+
+.mastery-meter-fill-wide {
+  background: #4a6fa5;
+}

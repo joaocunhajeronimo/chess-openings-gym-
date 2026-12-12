@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "description": "Catalog of curated opening seed files for Chess Openings Gym MVP.",
+  "openings": [
+    {
+      "id": "caro-kann",
+      "name": "Caro-Kann Defence",
+      "eco": "B10–B19",
+      "variations": [
+        {
+          "id": "caro-kann-classic",
+          "name": "Caro-Kann Classic",
+          "file": "caro-kann-classic.json",
+          "maxPly": 11,
+          "nodeCount": 14,
+          "branchPoints": 1
+        }
+      ]
+    },
+    {
+      "id": "italian-game",
+      "name": "Italian Game",
+      "eco": "C50–C59",
+      "variations": [
+        {
+          "id": "italian-game-main",
+          "name": "Italian Game",
+          "file": "italian-game.json",
+          "maxPly": 6,
+          "nodeCount": 6,
+          "branchPoints": 0
+        }
+      ]
+    }
+  ]
+}
