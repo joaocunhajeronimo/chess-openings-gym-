@@ -1,7 +1,10 @@
 export { formatMoveLabel } from './formatMove'
 export {
+  isBranchPoint,
   isCurrentNode,
+  isDeepOffPath,
   isOnPath,
+  isPathAlternative,
   pathIdSet,
   resolveCurrentNodeId,
 } from './pathHighlight'

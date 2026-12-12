@@ -28,6 +28,7 @@ export {
 } from './loaders'
 
 export {
+  findPathToNode,
   flattenNodes,
   getExpectedSanForColor,
   getNextMainlineNode,
