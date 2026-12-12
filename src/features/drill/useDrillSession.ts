@@ -39,6 +39,7 @@ export type UseDrillSessionResult = {
   fen: string
   prompt: DrillPrompt
   feedback: DrillFeedback
+  /** Defaults to playing color; prefer an App-level flip override for display. */
   boardOrientation: Side
   canDragColor: Side | null
   attemptMove: (from: string, to: string) => boolean

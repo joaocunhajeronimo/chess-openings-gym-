@@ -1,4 +1,5 @@
 export { DrillSetup } from './DrillSetup'
+export { defaultDrillConfig } from './defaultConfig'
 export { DrillView } from './DrillView'
 export { DrillBoard } from './DrillBoard'
 export { useDrillSession } from './useDrillSession'
