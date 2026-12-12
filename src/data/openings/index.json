@@ -4,12 +4,12 @@
   "openings": [
     {
       "id": "caro-kann",
-      "name": "Caro-Kann Defence",
+      "name": "Caro–Kann Defence",
       "eco": "B10–B19",
       "variations": [
         {
           "id": "caro-kann-classic",
-          "name": "Caro-Kann Classic",
+          "name": "Classical Variation",
           "file": "caro-kann-classic.json",
           "maxPly": 11,
           "nodeCount": 14,
@@ -24,7 +24,7 @@
       "variations": [
         {
           "id": "italian-game-main",
-          "name": "Italian Game",
+          "name": "Giuoco Piano",
           "file": "italian-game.json",
           "maxPly": 6,
           "nodeCount": 6,
@@ -39,7 +39,7 @@
       "variations": [
         {
           "id": "sicilian-najdorf",
-          "name": "Sicilian Najdorf",
+          "name": "Najdorf Variation",
           "file": "sicilian-najdorf.json",
           "maxPly": 10,
           "nodeCount": 10,
@@ -54,7 +54,7 @@
       "variations": [
         {
           "id": "french-winawer",
-          "name": "French Winawer",
+          "name": "Winawer Variation",
           "file": "french-winawer.json",
           "maxPly": 8,
           "nodeCount": 12,
@@ -69,7 +69,7 @@
       "variations": [
         {
           "id": "ruy-lopez-main",
-          "name": "Ruy Lopez Morphy",
+          "name": "Morphy Defence",
           "file": "ruy-lopez-main.json",
           "maxPly": 10,
           "nodeCount": 13,
@@ -84,7 +84,7 @@
       "variations": [
         {
           "id": "queens-gambit-declined",
-          "name": "Queen's Gambit Declined",
+          "name": "Orthodox Defence",
           "file": "queens-gambit-declined.json",
           "maxPly": 10,
           "nodeCount": 10,
@@ -99,7 +99,7 @@
       "variations": [
         {
           "id": "kings-indian-classical",
-          "name": "King's Indian Classical",
+          "name": "Classical Variation",
           "file": "kings-indian-classical.json",
           "maxPly": 12,
           "nodeCount": 12,
@@ -114,7 +114,7 @@
       "variations": [
         {
           "id": "london-system-main",
-          "name": "London System",
+          "name": "Main Line",
           "file": "london-system.json",
           "maxPly": 10,
           "nodeCount": 10,
@@ -129,7 +129,7 @@
       "variations": [
         {
           "id": "scotch-game-main",
-          "name": "Scotch Game",
+          "name": "Classical Variation",
           "file": "scotch-game.json",
           "maxPly": 10,
           "nodeCount": 13,

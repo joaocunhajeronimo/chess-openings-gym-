@@ -10,8 +10,8 @@
   "variation": {
     "id": "scotch-game-main",
     "openingId": "scotch",
-    "name": "Scotch Game",
-    "description": "Mainline 3.d4 exd4 4.Nxd4 Nf6 5.Nc3 Bb4, plus 4…Bc5 branch.",
+    "name": "Classical Variation",
+    "description": "Classical: 3.d4 exd4 4.Nxd4 Nf6 5.Nc3 Bb4, plus 4…Bc5 branch.",
     "root": {
       "id": "sc-e4",
       "san": "e4",

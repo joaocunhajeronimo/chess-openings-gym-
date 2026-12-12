@@ -21,10 +21,12 @@ import {
   recordFail,
   recordPass,
 } from './features/mastery'
+import { WatchView } from './features/watch'
 import './App.css'
 import './features/drill/Drill.css'
+import './features/watch/Watch.css'
 
-type AppScreen = 'home' | 'setup' | 'drill'
+type AppScreen = 'home' | 'setup' | 'drill' | 'watch'
 
 const LAST_CONFIG_KEY = 'cog:last-drill-config'
 
@@ -49,10 +51,16 @@ function saveLastConfig(config: DrillConfig) {
 }
 
 function variationLabel(config: DrillConfig): string {
-  return (
-    findVariationSummary(config.variationId)?.variation.name ??
-    config.variationId
-  )
+  const meta = findVariationSummary(config.variationId)
+  if (!meta) return config.variationId
+  const { opening, variation } = meta
+  if (
+    variation.name.includes(opening.name) ||
+    opening.name.includes(variation.name)
+  ) {
+    return variation.name
+  }
+  return `${opening.name}, ${variation.name}`
 }
 
 function refreshSummary(
@@ -95,6 +103,13 @@ function App() {
     setLastConfig(next)
     saveLastConfig(next)
     setScreen('drill')
+  }
+
+  function handleWatch(next: DrillConfig) {
+    setConfig(next)
+    setLastConfig(next)
+    saveLastConfig(next)
+    setScreen('watch')
   }
 
   function handleContinue() {
@@ -143,7 +158,24 @@ function App() {
         <DrillSetup
           initial={config ?? lastConfig ?? undefined}
           onStart={handleStart}
+          onWatch={handleWatch}
           onCancel={goHome}
+        />
+      </div>
+    )
+  }
+
+  if (screen === 'watch' && config) {
+    return (
+      <div className="app app--drill">
+        <header className="app-header app-header--compact">
+          <p className="app-brand">Chess Openings Gym</p>
+        </header>
+        <WatchView
+          key={`watch-${config.variationId}-${config.color}-${config.targetDepthPly}-${config.openingId}`}
+          config={config}
+          onExit={() => setScreen('setup')}
+          onDrill={() => handleStart(config)}
         />
       </div>
     )
