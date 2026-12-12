@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Chess Openings Gym</string>
+    <string name="title_activity_main">Chess Openings Gym</string>
+    <string name="package_name">com.chessopeningsgym.app</string>
+    <string name="custom_url_scheme">com.chessopeningsgym.app</string>
+</resources>
