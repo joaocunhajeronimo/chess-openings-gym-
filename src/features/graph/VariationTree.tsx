@@ -209,7 +209,7 @@ function pathSummary(root: LineNode, path: string[]): string {
     if (!node) break
     labels.push(formatMoveLabel(node))
   }
-  return labels.join(' · ')
+  return labels.join('  ·  ')
 }
 
 /**
@@ -242,14 +242,14 @@ export function VariationTree({
       <div className="variation-tree__toolbar">
         {hasPath ? (
           <p className="variation-tree__line" title={pathSummary(root, path)}>
-            <span className="variation-tree__line-label">Current line</span>
+            <span className="variation-tree__line-label">Selected path</span>
             <span className="variation-tree__line-moves">
               {pathSummary(root, path)}
             </span>
           </p>
         ) : (
           <p className="variation-tree__line variation-tree__line--empty">
-            Full tree — no focused line yet
+            Full tree — no path selected yet
           </p>
         )}
         <div className="variation-tree__toolbar-actions">
@@ -260,7 +260,7 @@ export function VariationTree({
               aria-pressed={showAllBranches}
               onClick={() => setShowAllBranches((v) => !v)}
             >
-              {showAllBranches ? 'Focus line' : 'Show all branches'}
+              {showAllBranches ? 'Focus path' : 'Show branches'}
             </button>
           ) : null}
         </div>
@@ -277,17 +277,17 @@ export function VariationTree({
         </li>
         <li>
           <span className="variation-tree__swatch variation-tree__swatch--alt" />
-          Alt
+          Alt branch
         </li>
         <li>
           <span className="variation-tree__swatch variation-tree__swatch--branch" />
-          Branch
+          Fork
         </li>
       </ul>
 
       {showDrillHint && onSelectNode ? (
         <p className="variation-tree__hint">
-          Click a move to drill from that position.
+          Select a move to jump the board to that position.
         </p>
       ) : null}
 
