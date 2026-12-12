@@ -46,7 +46,7 @@ Top-level object:
 | --- | --- | --- |
 | `id` | string | Matches catalog |
 | `openingId` | string | Parent opening id |
-| `name` | string | e.g. `Caro-Kann Classic` |
+| `name` | string | ECO-aware short name, e.g. `Classical Variation` |
 | `description` | string? | Short original copy |
 | `root` | LineNode | First ply after the start position |
 

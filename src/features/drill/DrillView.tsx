@@ -63,7 +63,12 @@ export function DrillView({
   return (
     <section className={`drill-view${showGraph ? ' drill-view--with-graph' : ''}`}>
       <header className="drill-view-header">
-        <h2>{document.variation.name}</h2>
+        <h2>
+          {document.opening.name.includes(document.variation.name) ||
+          document.variation.name.includes(document.opening.name)
+            ? document.variation.name
+            : `${document.opening.name}, ${document.variation.name}`}
+        </h2>
         <p>
           {config.color === 'white' ? 'White' : 'Black'} ·{' '}
           {config.targetDepthPly} your moves · {config.opponentMode}

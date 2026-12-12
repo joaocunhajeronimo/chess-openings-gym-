@@ -120,9 +120,9 @@ const openings: OpeningSpec[] = [
     },
     variation: {
       id: 'sicilian-najdorf',
-      name: 'Sicilian Najdorf',
+      name: 'Najdorf Variation',
       description:
-        'Open Sicilian into the Najdorf: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6.',
+        'Najdorf: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6.',
     },
     tree: line('si', ['e4', 'c5', 'Nf3', 'd6', 'd4', 'cxd4', 'Nxd4', 'Nf6', 'Nc3', 'a6']),
   },
@@ -137,9 +137,9 @@ const openings: OpeningSpec[] = [
     },
     variation: {
       id: 'french-winawer',
-      name: 'French Winawer',
+      name: 'Winawer Variation',
       description:
-        'Classical 3.Nc3 met by 3…Bb4 (Winawer); short Advance branch 3.e5.',
+        'Winawer: 1.e4 e6 2.d4 d5 3.Nc3 Bb4; short Advance branch 3.e5.',
     },
     tree: line(
       'fr',
@@ -163,9 +163,9 @@ const openings: OpeningSpec[] = [
     },
     variation: {
       id: 'ruy-lopez-main',
-      name: 'Ruy Lopez Morphy',
+      name: 'Morphy Defence',
       description:
-        'Morphy Defence 3…a6 4.Ba4 Nf6 5.O-O Be7, plus Berlin 3…Nf6.',
+        'Morphy Defence: 3…a6 4.Ba4 Nf6 5.O-O Be7, plus Berlin 3…Nf6.',
     },
     tree: line(
       'rl',
@@ -187,9 +187,9 @@ const openings: OpeningSpec[] = [
     },
     variation: {
       id: 'queens-gambit-declined',
-      name: "Queen's Gambit Declined",
+      name: 'Orthodox Defence',
       description:
-        'Orthodox Declined: 2…e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O.',
+        'QGD Orthodox: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O.',
     },
     tree: line('qg', [
       'd4',
@@ -215,9 +215,9 @@ const openings: OpeningSpec[] = [
     },
     variation: {
       id: 'kings-indian-classical',
-      name: "King's Indian Classical",
+      name: 'Classical Variation',
       description:
-        'Classical setup 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2.',
+        'Classical: 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5.',
     },
     tree: line('ki', [
       'd4',
@@ -245,9 +245,9 @@ const openings: OpeningSpec[] = [
     },
     variation: {
       id: 'london-system-main',
-      name: 'London System',
+      name: 'Main Line',
       description:
-        'Main setup 1.d4 d5 2.Nf3 Nf6 3.Bf4 e6 4.e3 c5 5.c3 Nc6.',
+        'Main Line: 1.d4 d5 2.Nf3 Nf6 3.Bf4 e6 4.e3 c5 5.c3 Nc6.',
     },
     tree: line('lo', ['d4', 'd5', 'Nf3', 'Nf6', 'Bf4', 'e6', 'e3', 'c5', 'c3', 'Nc6']),
   },
@@ -262,9 +262,9 @@ const openings: OpeningSpec[] = [
     },
     variation: {
       id: 'scotch-game-main',
-      name: 'Scotch Game',
+      name: 'Classical Variation',
       description:
-        'Mainline 3.d4 exd4 4.Nxd4 Nf6 5.Nc3 Bb4, plus 4…Bc5 branch.',
+        'Classical: 3.d4 exd4 4.Nxd4 Nf6 5.Nc3 Bb4, plus 4…Bc5 branch.',
     },
     tree: line(
       'sc',
@@ -295,12 +295,12 @@ type CatalogEntry = {
 const existingCatalogOpenings: CatalogEntry[] = [
   {
     id: 'caro-kann',
-    name: 'Caro-Kann Defence',
+    name: 'Caro–Kann Defence',
     eco: 'B10–B19',
     variations: [
       {
         id: 'caro-kann-classic',
-        name: 'Caro-Kann Classic',
+        name: 'Classical Variation',
         file: 'caro-kann-classic.json',
         maxPly: 11,
         nodeCount: 14,
@@ -315,7 +315,7 @@ const existingCatalogOpenings: CatalogEntry[] = [
     variations: [
       {
         id: 'italian-game-main',
-        name: 'Italian Game',
+        name: 'Giuoco Piano',
         file: 'italian-game.json',
         maxPly: 6,
         nodeCount: 6,

@@ -12,6 +12,8 @@ import type { DrillConfig } from './types'
 
 type DrillSetupProps = {
   onStart: (config: DrillConfig) => void
+  /** Optional: watch/auto-play the selected line before drilling. */
+  onWatch?: (config: DrillConfig) => void
   onCancel: () => void
   initial?: Partial<DrillConfig>
 }
@@ -26,7 +28,12 @@ function openingIdForVariation(variationId: string): string {
   return findVariationSummary(variationId)?.opening.id ?? 'caro-kann'
 }
 
-export function DrillSetup({ onStart, onCancel, initial }: DrillSetupProps) {
+export function DrillSetup({
+  onStart,
+  onWatch,
+  onCancel,
+  initial,
+}: DrillSetupProps) {
   const openings = listOpenings()
   const [variationId, setVariationId] = useState(
     initial?.variationId ?? defaultVariationId(),
@@ -51,15 +58,23 @@ export function DrillSetup({ onStart, onCancel, initial }: DrillSetupProps) {
     setTargetDepthPly((current) => Math.min(Math.max(1, current), nextMax || 1))
   }
 
-  function handleSubmit(e: FormEvent) {
-    e.preventDefault()
-    onStart({
+  function buildConfig(): DrillConfig {
+    return {
       openingId: openingIdForVariation(variationId),
       variationId,
       color,
       targetDepthPly: Math.min(Math.max(1, targetDepthPly), maxUserMoves || 1),
       opponentMode,
-    })
+    }
+  }
+
+  function handleSubmit(e: FormEvent) {
+    e.preventDefault()
+    onStart(buildConfig())
+  }
+
+  function handleWatch() {
+    onWatch?.(buildConfig())
   }
 
   return (
@@ -159,6 +174,11 @@ export function DrillSetup({ onStart, onCancel, initial }: DrillSetupProps) {
         <button type="submit" className="btn btn-primary">
           Begin
         </button>
+        {onWatch ? (
+          <button type="button" className="btn" onClick={handleWatch}>
+            Watch
+          </button>
+        ) : null}
         <button type="button" className="btn" onClick={onCancel}>
           Cancel
         </button>

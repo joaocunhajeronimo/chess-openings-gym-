@@ -10,8 +10,8 @@
   "variation": {
     "id": "kings-indian-classical",
     "openingId": "kings-indian",
-    "name": "King's Indian Classical",
-    "description": "Classical setup 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2.",
+    "name": "Classical Variation",
+    "description": "Classical: 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5.",
     "root": {
       "id": "ki-d4",
       "san": "d4",

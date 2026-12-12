@@ -10,8 +10,8 @@
   "variation": {
     "id": "queens-gambit-declined",
     "openingId": "queens-gambit",
-    "name": "Queen's Gambit Declined",
-    "description": "Orthodox Declined: 2…e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O.",
+    "name": "Orthodox Defence",
+    "description": "QGD Orthodox: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O.",
     "root": {
       "id": "qg-d4",
       "san": "d4",

@@ -10,8 +10,8 @@
   "variation": {
     "id": "ruy-lopez-main",
     "openingId": "ruy-lopez",
-    "name": "Ruy Lopez Morphy",
-    "description": "Morphy Defence 3…a6 4.Ba4 Nf6 5.O-O Be7, plus Berlin 3…Nf6.",
+    "name": "Morphy Defence",
+    "description": "Morphy Defence: 3…a6 4.Ba4 Nf6 5.O-O Be7, plus Berlin 3…Nf6.",
     "root": {
       "id": "rl-e4",
       "san": "e4",

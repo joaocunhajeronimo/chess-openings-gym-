@@ -10,8 +10,8 @@
   "variation": {
     "id": "italian-game-main",
     "openingId": "italian-game",
-    "name": "Italian Game",
-    "description": "Short seed line through 3.Bc4 and one extra ply 3…Bc5 (Giuoco Piano).",
+    "name": "Giuoco Piano",
+    "description": "Giuoco Piano seed: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5.",
     "root": {
       "id": "it-e4",
       "san": "e4",

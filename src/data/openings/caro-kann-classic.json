@@ -3,15 +3,15 @@
   "licensing": "Original curated move sequence for Chess Openings Gym. Moves are public-domain facts; labels and tree structure are original. Not copied from Wikipedia/Wikibooks prose or tables.",
   "opening": {
     "id": "caro-kann",
-    "name": "Caro-Kann Defence",
+    "name": "Caro–Kann Defence",
     "eco": "B10–B19",
     "description": "Solid reply to 1.e4 with 1…c6, aiming for …d5 without locking in the light-squared bishop as in the French."
   },
   "variation": {
     "id": "caro-kann-classic",
     "openingId": "caro-kann",
-    "name": "Caro-Kann Classic",
-    "description": "Mainline via 3.Nc3; Classical continuation 3…dxe4 4.Nxe4 Bf5, plus a short Two Knights branch 3…Nf6.",
+    "name": "Classical Variation",
+    "description": "Classical (3.Nc3): 1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Bf5, plus a short Two Knights branch 3…Nf6.",
     "root": {
       "id": "ck-e4",
       "san": "e4",

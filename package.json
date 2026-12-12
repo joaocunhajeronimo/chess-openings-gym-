@@ -11,6 +11,7 @@
     "test:domain": "tsx scripts/assert-domain.ts",
     "test:drill": "tsx scripts/assert-drill.ts",
     "test:openings": "tsx scripts/assert-openings.ts",
+    "test:watch": "tsx scripts/assert-watch.ts",
     "cap:sync": "cap sync",
     "cap:open:android": "cap open android",
     "cap:open:ios": "cap open ios",

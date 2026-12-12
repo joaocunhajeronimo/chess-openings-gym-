@@ -10,8 +10,8 @@
   "variation": {
     "id": "french-winawer",
     "openingId": "french",
-    "name": "French Winawer",
-    "description": "Classical 3.Nc3 met by 3…Bb4 (Winawer); short Advance branch 3.e5.",
+    "name": "Winawer Variation",
+    "description": "Winawer: 1.e4 e6 2.d4 d5 3.Nc3 Bb4; short Advance branch 3.e5.",
     "root": {
       "id": "fr-e4",
       "san": "e4",

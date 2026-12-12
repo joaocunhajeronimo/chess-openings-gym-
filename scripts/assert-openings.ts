@@ -8,11 +8,13 @@ import { Chess } from 'chess.js'
 import {
   START_FEN,
   countTreeStats,
+  findVariationSummary,
   flattenNodes,
   listOpenings,
   loadAllVariations,
   loadCatalog,
   loadVariationByFile,
+  loadVariationById,
 } from '../src/domain/index.ts'
 import type { LineNode } from '../src/domain/types.ts'
 
@@ -46,6 +48,20 @@ function validateTree(root: LineNode, label: string): void {
 const catalog = loadCatalog()
 assert.equal(catalog.schemaVersion, 1)
 assert.equal(listOpenings().length, 9)
+
+// ECO-aware short labels (not informal "Classic" nicknames)
+const caro = findVariationSummary('caro-kann-classic')
+assert.ok(caro)
+assert.equal(caro.opening.name, 'Caro–Kann Defence')
+assert.equal(caro.variation.name, 'Classical Variation')
+assert.equal(
+  loadVariationById('caro-kann-classic').variation.name,
+  'Classical Variation',
+)
+assert.equal(
+  loadVariationById('italian-game-main').variation.name,
+  'Giuoco Piano',
+)
 
 const docs = loadAllVariations()
 assert.equal(docs.length, 9)
