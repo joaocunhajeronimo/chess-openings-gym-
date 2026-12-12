@@ -226,13 +226,23 @@ export function applyBoardMove(
     return { ok: false, reason: 'no-target', session }
   }
 
+  if (from === to) {
+    return { ok: false, reason: 'illegal', session }
+  }
+
   const fen = fenAfterPath(root, session.path)
   const chess = new Chess(fen)
-  const move = chess.move({
-    from,
-    to,
-    promotion: promotion as 'q' | 'r' | 'b' | 'n',
-  })
+  // chess.js v1 throws on illegal moves instead of returning null.
+  let move
+  try {
+    move = chess.move({
+      from,
+      to,
+      promotion: promotion as 'q' | 'r' | 'b' | 'n',
+    })
+  } catch {
+    return { ok: false, reason: 'illegal', session }
+  }
   if (!move) {
     return { ok: false, reason: 'illegal', session }
   }

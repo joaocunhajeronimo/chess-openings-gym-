@@ -18,6 +18,14 @@ type DrillBoardProps = {
   disabled?: boolean
 }
 
+/**
+ * Pixels of pointer travel before a drag starts.
+ * react-chessboard defaults to 1px, which turns ordinary click wobble into a
+ * drag; activated drags swallow the click event (dnd-kit stopPropagation), so
+ * click-to-move never sees onSquareClick. 8px matches Chess.com/Lichess feel.
+ */
+const DRAG_ACTIVATION_DISTANCE = 8
+
 /** react-chessboard pieceType values look like `wP` / `bK`. */
 function pieceColor(pieceType: string): Side | null {
   if (pieceType.startsWith('w')) return 'white'
@@ -77,7 +85,8 @@ export function DrillBoard({
     }
     for (const square of targets) {
       styles[square] = {
-        backgroundColor: 'rgba(61, 122, 92, 0.42)',
+        background:
+          'radial-gradient(circle, rgba(61, 122, 92, 0.55) 28%, transparent 32%)',
       }
     }
     return styles
@@ -85,6 +94,19 @@ export function DrillBoard({
 
   function selectSquare(square: string) {
     setSelection({ fen, square })
+  }
+
+  function clearSelection() {
+    setSelection(null)
+  }
+
+  /** Select own piece, or toggle off if it is already selected. */
+  function selectOrToggleOwnPiece(square: string) {
+    if (selectedSquare === square) {
+      clearSelection()
+      return
+    }
+    selectSquare(square)
   }
 
   function canDragPiece({ piece }: PieceHandlerArgs): boolean {
@@ -98,7 +120,16 @@ export function DrillBoard({
     targetSquare,
   }: PieceDropHandlerArgs): boolean {
     if (!targetSquare || disabled) return false
-    setSelection(null)
+
+    // Same-square "drop" is a click that crossed the drag threshold — treat as
+    // click-to-select instead of attempting an illegal e2→e2 move.
+    if (sourceSquare === targetSquare) {
+      if (!canDragColor) return false
+      selectOrToggleOwnPiece(sourceSquare)
+      return false
+    }
+
+    clearSelection()
     return onMove(sourceSquare, targetSquare)
   }
 
@@ -107,13 +138,13 @@ export function DrillBoard({
 
     if (selectedSquare) {
       if (square === selectedSquare) {
-        setSelection(null)
+        clearSelection()
         return
       }
 
       const moved = onMove(selectedSquare, square)
       if (moved) {
-        setSelection(null)
+        clearSelection()
         return
       }
 
@@ -121,7 +152,7 @@ export function DrillBoard({
       if (piece && pieceColor(piece.pieceType) === canDragColor) {
         selectSquare(square)
       } else {
-        setSelection(null)
+        clearSelection()
       }
       return
     }
@@ -139,6 +170,7 @@ export function DrillBoard({
           position: fen,
           boardOrientation: orientation,
           allowDragging,
+          dragActivationDistance: DRAG_ACTIVATION_DISTANCE,
           canDragPiece,
           onPieceDrop,
           onSquareClick,
